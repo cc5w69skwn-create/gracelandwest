@@ -3,20 +3,22 @@ import Base from '../../layouts/Base.astro';
 import maurice from '../../data/maurice.json';
 import tjhs from '../../data/tjhs.json';
 
-const featured = maurice.strips[Math.floor(Math.random() * maurice.strips.length)];
+const mStrip = maurice.strips[Math.floor(Math.random() * maurice.strips.length)];
+const tStrip = tjhs.strips[Math.floor(Math.random() * tjhs.strips.length)];
+const total = maurice.strips.length + tjhs.strips.length;
 ---
 
 <Base title="Comics" section="comics">
   <div class="head">
     <h1>Comics</h1>
-    <p>Two archives and a graphic novel. Around {maurice.strips.length + tjhs.strips.length} strips in total.</p>
+    <p>Two archives and a graphic novel. Around {total} strips in total, all free to read.</p>
   </div>
 
   <div class="panels">
-    <a class="panel panel--fill panel--wide panel--tall" href={`/comics/maurice/${featured.number}`}>
+    <a class="panel panel--fill panel--wide panel--tall" href={`/comics/maurice/${mStrip.number}`}>
       <img
-        src={`/comics/maurice/strips/${featured.panels[0]}`}
-        alt={`Maurice the Beaver, strip ${featured.number}`}
+        src={`/comics/maurice/strips/${mStrip.panels[0]}`}
+        alt={`Maurice the Beaver, strip ${mStrip.number}`}
         width="1000"
       />
     </a>
@@ -26,19 +28,28 @@ const featured = maurice.strips[Math.floor(Math.random() * maurice.strips.length
       <h2 class="panel__title"><a href="/comics/maurice">Maurice the Beaver</a></h2>
       <p class="panel__body">
         A beaver with opinions, running for office on a platform nobody asked for.
-        Still going.
+        Six years and over a thousand strips.
       </p>
       <p class="panel__foot"><a class="link" href="/comics/maurice">Read the archive</a></p>
     </div>
 
-    <div class="panel">
+    <div class="panel panel--illustrated">
       <p class="panel__eyebrow">{tjhs.strips.length} strips</p>
       <h2 class="panel__title"><a href="/comics/tjhs">TJHS 1987</a></h2>
       <p class="panel__body">
-        Junior high, serialized from start to finish. The earliest strips date to 2002
-        and look their age, which seemed more honest than pretending otherwise.
+        Seventh grade, 1987, serialized from start to finish. Van Halen has just replaced
+        David Lee Roth and nobody is handling it well.
       </p>
       <p class="panel__foot"><a class="link" href="/comics/tjhs">Start reading</a></p>
+
+      <a class="panel__art" href={`/comics/tjhs/${tStrip.number}`}>
+        <img
+          src={`/comics/tjhs/strips/${tStrip.panels[0]}`}
+          alt={`TJHS 1987, strip ${tStrip.number}`}
+          width="1258"
+          loading="lazy"
+        />
+      </a>
     </div>
 
     <div class="panel">
@@ -53,3 +64,32 @@ const featured = maurice.strips[Math.floor(Math.random() * maurice.strips.length
     </div>
   </div>
 </Base>
+
+<style>
+  .panel--illustrated {
+    gap: 0.6rem;
+  }
+
+  .panel--illustrated .panel__foot {
+    margin-top: 0;
+  }
+
+  .panel__art {
+    display: block;
+    line-height: 0;
+    margin-top: auto;
+    padding-top: 0.4rem;
+  }
+
+  .panel__art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+
+  .panel__art:hover img {
+    outline: var(--rule-weight) solid var(--accent);
+    outline-offset: 2px;
+  }
+</style>

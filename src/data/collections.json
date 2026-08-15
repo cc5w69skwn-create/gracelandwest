@@ -1,0 +1,87 @@
+{
+  "note": "Print collections. Amazon URLs cleaned to bare /dp/ASIN. Covers live in public/comics/collections/.",
+  "series": [
+    {
+      "id": "maurice",
+      "title": "Maurice the Beaver",
+      "intro": "Five volumes, collected in print. The Super-Special Collector's Editions carry commentary, pin-ups, sketches, and assorted nonsense. The Black & White Cheapo Versions carry the strips and not much else, for less money.",
+      "volumes": [
+        {
+          "slug": "maurice-vol-1",
+          "number": 1,
+          "title": "American Patriot!",
+          "blurb": "What happens when a grumpy beaver decides he is running for President of the United States of America? Hilarity. A book that will, come January 20th 2021, be totally and completely out of date.",
+          "editions": [
+            { "label": "Paperback", "url": "https://www.amazon.com/dp/B08WP5GWM7" },
+            { "label": "Hardback", "url": "https://www.amazon.com/dp/B09K23JZM9" }
+          ]
+        },
+        {
+          "slug": "maurice-vol-2",
+          "number": 2,
+          "title": "These Are Not My Monkeys!",
+          "blurb": "Are you a casual? Then this book is not for you. Maurice demands his fans be hardcore. Prepare to be offended, and to feel vaguely angry at the musings of a beaver who does not always have the courage of his convictions.",
+          "editions": [
+            { "label": "Collector's Edition", "url": "https://www.amazon.com/dp/B0G4ZW8JF3" },
+            { "label": "Black & White Cheapo", "url": "https://www.amazon.com/dp/B0C1JJZBG3" }
+          ]
+        },
+        {
+          "slug": "maurice-vol-3",
+          "number": 3,
+          "title": "Hey, Fat Beaver!",
+          "blurb": "When you are making a comic and it is not doing well, what do you do? You get guest stars. What happens when a chance encounter with Taylor leads to a romance for the ages? Includes the long-lost Maurice the Beaver choose-your-own-adventure book.",
+          "editions": [
+            { "label": "Collector's Edition", "url": "https://www.amazon.com/dp/B0G4V44P4C" },
+            { "label": "Black & White Cheapo", "url": "https://www.amazon.com/dp/B0G1K6VL61" }
+          ]
+        },
+        {
+          "slug": "maurice-vol-4",
+          "number": 4,
+          "title": "F Is For Fascist!",
+          "blurb": "Tired of escapism? In the fourth volume we get SERIOUS. Hard-nosed social commentary and no pulled punches. You want a cozy comic strip? Look elsewhere. Includes the long-lost children's book, F Is For Fascist.",
+          "editions": [
+            { "label": "Collector's Edition", "url": "https://www.amazon.com/dp/B0G5189XD5" },
+            { "label": "Black & White Cheapo", "url": "https://www.amazon.com/dp/B0G1KBMVHK" }
+          ]
+        },
+        {
+          "slug": "maurice-vol-5",
+          "number": 5,
+          "title": "Not a Care in the World!",
+          "blurb": "The final volume. Six years, over a thousand strips. Join Maurice and Tony as they end their run by becoming the kind of billionaires we all wish we could be. Filled with so many bonuses inside, we are too lazy to type them.",
+          "editions": [
+            { "label": "Collector's Edition", "url": "https://www.amazon.com/dp/B0G51FQ3W6" },
+            { "label": "Black & White Cheapo", "url": "https://www.amazon.com/dp/B0G1KCCJG7" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tjhs",
+      "title": "TJHS 1987",
+      "intro": "Two volumes in print.",
+      "volumes": [
+        {
+          "slug": "tjhs-vol-1",
+          "number": 1,
+          "title": "TJHS 1987, Volume 1",
+          "blurb": "Seventh grade, in all of its wonderful, horrible glory.",
+          "editions": [
+            { "label": "Buy on Amazon", "url": "https://www.amazon.com/dp/1481137956" }
+          ]
+        },
+        {
+          "slug": "tjhs-vol-2",
+          "number": 2,
+          "title": "TJHS 1987, Volume 2",
+          "blurb": "The story continues.",
+          "editions": [
+            { "label": "Buy on Amazon", "url": "https://www.amazon.com/dp/B00FOGPFE6" }
+          ]
+        }
+      ]
+    }
+  ]
+}

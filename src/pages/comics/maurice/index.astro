@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Collections from '../../../components/Collections.astro';
 import data from '../../../data/maurice.json';
 
 const strips = [...data.strips].reverse();
@@ -10,6 +11,15 @@ const latest = strips[0];
   <div class="head">
     <h1>Maurice the Beaver</h1>
     <p>{strips.length} strips, and counting. Most recent is #{latest.number}. Start anywhere.</p>
+  </div>
+
+  <Collections series="maurice" />
+
+  <div class="head" style="margin-top: var(--gutter);">
+    <h2 style="font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 0.3rem;">
+      The whole archive
+    </h2>
+    <p>Every strip, newest first.</p>
   </div>
 
   <div class="archive">

@@ -1,0 +1,108 @@
+---
+import data from '../data/collections.json';
+
+const { series } = Astro.props;
+const set = data.series.find((s) => s.id === series);
+---
+
+{set && (
+  <section class="collected">
+    <div class="head">
+      <h2 class="collected__head">In print</h2>
+      <p>{set.intro}</p>
+    </div>
+
+    <div class="vols">
+      {set.volumes.map((vol) => (
+        <article class="vol">
+          <img
+            src={`/comics/collections/${vol.slug}.jpg`}
+            alt={`Cover of ${vol.title}`}
+            loading="lazy"
+            width="500"
+          />
+          <div class="vol__text">
+            <p class="panel__eyebrow">Volume {vol.number}</p>
+            <h3 class="vol__title">{vol.title}</h3>
+            <p class="vol__blurb">{vol.blurb}</p>
+            <p class="vol__buy">
+              {vol.editions.map((ed) => (
+                <a class="link" href={ed.url}>{ed.label}</a>
+              ))}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .collected {
+    margin-top: var(--gutter);
+  }
+
+  .collected__head {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.3rem;
+  }
+
+  .vols {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  .vol {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1.1rem;
+    border: var(--rule-weight) solid var(--rule);
+    background: var(--panel);
+    padding: 1.1rem;
+  }
+
+  .vol img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+
+  .vol__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .vol__title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  .vol__blurb {
+    margin: 0;
+  }
+
+  .vol__buy {
+    margin: auto 0 0;
+    padding-top: 0.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+  }
+
+  @media (max-width: 620px) {
+    .vol {
+      grid-template-columns: 84px 1fr;
+      gap: 0.9rem;
+      padding: 0.9rem;
+    }
+  }
+</style>

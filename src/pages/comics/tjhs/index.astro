@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Collections from '../../../components/Collections.astro';
 import data from '../../../data/tjhs.json';
 
 const strips = data.strips;
@@ -22,14 +23,24 @@ const last = strips[strips.length - 1];
       <p class="panel__eyebrow">Serialized</p>
       <h2 class="panel__title">Junior high, 1987</h2>
       <p class="panel__body">
-        It runs from strip {first.number} to strip {last.number}. The earliest ones were
-        drawn around 2002 and scanned at the resolution the era allowed, so they
-        look their age. That seemed more honest than pretending otherwise.
+        What was it like to be a middle schooler in 1987? If coming of age for you meant
+        resentment over Sammy Hagar replacing David Lee Roth, then this is your story.
+        The first strips were drawn in 2000 and scanned at the resolution the era allowed,
+        so they look their age. That seemed more honest than pretending otherwise.
       </p>
       <p class="panel__foot">
         <a class="link" href={`/comics/tjhs/${first.number}`}>Start reading</a>
       </p>
     </div>
+  </div>
+
+  <Collections series="tjhs" />
+
+  <div class="head" style="margin-top: var(--gutter);">
+    <h2 style="font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 0.3rem;">
+      The whole run
+    </h2>
+    <p>Strip {first.number} through {last.number}.</p>
   </div>
 
   <div class="archive">
