@@ -1,0 +1,34 @@
+---
+import '../styles/global.css';
+
+const { title, section } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="sheet">
+      <header class="masthead">
+        <p class="masthead__name"><a href="/">Graceland West</a></p>
+        <nav class="masthead__nav">
+          <a href="/comics/maurice" aria-current={section === 'comics' ? 'page' : null}>Comics</a>
+          <a href="/writing" aria-current={section === 'writing' ? 'page' : null}>Writing</a>
+          <a href="/films" aria-current={section === 'films' ? 'page' : null}>Films</a>
+          <a href="/about" aria-current={section === 'about' ? 'page' : null}>About</a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="footer">
+        Randall P. Girdner
+      </footer>
+    </div>
+  </body>
+</html>

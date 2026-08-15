@@ -1,47 +1,31 @@
 ---
+import Base from '../../../layouts/Base.astro';
 import data from '../../../data/maurice.json';
+
 const strips = [...data.strips].reverse();
+const latest = strips[0];
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Maurice the Beaver</title>
-  </head>
-  <body>
+<Base title="Maurice the Beaver" section="comics">
+  <div class="head">
     <h1>Maurice the Beaver</h1>
-    <p>{strips.length} strips.</p>
+    <p>{strips.length} strips, and counting. Most recent is #{latest.number}. Start anywhere.</p>
+  </div>
 
-    <div class="grid">
-      {strips.map((strip) => (
-        <a href={`/comics/maurice/${strip.number}`}>
-          <img
-            src={`/comics/maurice/thumbs/${strip.panels[0]}`}
-            alt={`Maurice ${strip.number}`}
-            width="200"
-            loading="lazy"
-          />
-          <span>#{strip.number}</span>
-        </a>
-      ))}
-    </div>
-
-    <style>
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 1rem;
-      }
-      .grid a {
-        display: block;
-        text-decoration: none;
-      }
-      .grid img {
-        width: 100%;
-        height: auto;
-        display: block;
-      }
-    </style>
-  </body>
-</html>
+  <div class="archive">
+    {strips.map((strip) => (
+      <a class="archive__item" href={`/comics/maurice/${strip.number}`}>
+        <img
+          src={`/comics/maurice/thumbs/${strip.panels[0]}`}
+          alt={`Maurice the Beaver, strip ${strip.number}`}
+          loading="lazy"
+          width="400"
+          height="504"
+        />
+        <div class="archive__label">
+          #{strip.number}{strip.panels.length > 1 ? ` · ${strip.panels.length} panels` : ''}
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>

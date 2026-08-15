@@ -1,5 +1,5 @@
 ---
-import data from '../../../data/maurice.json';
+import Base from '../../../layouts/Base.astro';
 
 export async function getStaticPaths() {
   const { strips } = await import('../../../data/maurice.json');
@@ -9,30 +9,43 @@ export async function getStaticPaths() {
       strip,
       prev: strips[i - 1] || null,
       next: strips[i + 1] || null,
+      first: strips[0],
+      last: strips[strips.length - 1],
     },
   }));
 }
 
-const { strip, prev, next } = Astro.props;
+const { strip, prev, next, first, last } = Astro.props;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Maurice #{strip.number}</title>
-  </head>
-  <body>
-    <h1>Maurice the Beaver #{strip.number}</h1>
-
-    {strip.panels.map((panel) => (
-      <img src={`/comics/maurice/strips/${panel}`} alt={`Maurice ${strip.number}`} width="1000" />
-    ))}
-
-    <nav>
-      {prev && <a href={`/comics/maurice/${prev.number}`}>Previous</a>}
-      {next && <a href={`/comics/maurice/${next.number}`}>Next</a>}
-      <a href="/comics/maurice">Archive</a>
+<Base title={`Maurice the Beaver #${strip.number}`} section="comics">
+  <div class="strip__bar">
+    <span class="strip__number">Maurice #{strip.number}</span>
+    <nav class="strip__nav">
+      {prev ? <a class="link" href={`/comics/maurice/${prev.number}`}>Previous</a> : <span>Previous</span>}
+      <a class="link" href="/comics/maurice">Archive</a>
+      {next ? <a class="link" href={`/comics/maurice/${next.number}`}>Next</a> : <span>Next</span>}
     </nav>
-  </body>
-</html>
+  </div>
+
+  <div class="strip">
+    <div class="strip__frame">
+      {strip.panels.map((panel, i) => (
+        <img
+          src={`/comics/maurice/strips/${panel}`}
+          alt={`Maurice the Beaver, strip ${strip.number}${strip.panels.length > 1 ? `, panel ${i + 1}` : ''}`}
+          width="1000"
+          loading={i === 0 ? 'eager' : 'lazy'}
+        />
+      ))}
+    </div>
+  </div>
+
+  <div class="strip__bar" style="margin-top: var(--gutter); margin-bottom: 0;">
+    <span class="strip__number">{first.number} to {last.number}</span>
+    <nav class="strip__nav">
+      <a class="link" href={`/comics/maurice/${first.number}`}>Start at the beginning</a>
+      <a class="link" href={`/comics/maurice/${last.number}`}>Jump to newest</a>
+    </nav>
+  </div>
+</Base>

@@ -1,0 +1,276 @@
+/* Graceland West
+   Design system: paper, ink, gutters, one process-blue accent.
+   The panel is the structural unit. Everything sits inside a ruled box
+   separated by real gutters, the way a comic page is built. */
+
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
+
+:root {
+  --paper: #FAFAF7;
+  --ink: #16161A;
+  --rule: #16161A;
+  --muted: #6E6E76;
+  --accent: #0E5FCC;
+  --panel: #FFFFFF;
+
+  --gutter: 14px;
+  --rule-weight: 1.5px;
+
+ --display: 'Jost', system-ui, sans-serif;
+  --body: 'Jost', system-ui, sans-serif;
+  --util: 'Jost', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* ---------- shell ---------- */
+
+.sheet {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--gutter);
+}
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border: var(--rule-weight) solid var(--rule);
+  background: var(--panel);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: var(--gutter);
+}
+
+.masthead__name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+}
+
+.masthead__name a { color: inherit; text-decoration: none; }
+
+.masthead__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  font-family: var(--util);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.masthead__nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.masthead__nav a:hover,
+.masthead__nav a[aria-current='page'] { border-bottom-color: var(--accent); }
+
+/* ---------- panels ---------- */
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+}
+
+.panel {
+  border: var(--rule-weight) solid var(--rule);
+  background: var(--panel);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 180px;
+}
+
+.panel--wide { grid-column: span 2; }
+.panel--tall { grid-row: span 2; }
+.panel--fill { padding: 0; }
+
+.panel__eyebrow {
+  font-family: var(--util);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.panel__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.panel__title a { color: inherit; text-decoration: none; }
+.panel__title a:hover { color: var(--accent); }
+
+.panel p { margin: 0; }
+.panel__body { color: var(--ink); }
+.panel__foot { margin-top: auto; padding-top: 0.6rem; }
+
+.panel img { display: block; width: 100%; height: auto; }
+
+/* ---------- links ---------- */
+
+.link {
+  font-family: var(--util);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.link:hover { border-bottom-color: var(--accent); }
+
+/* ---------- comic reader ---------- */
+
+.strip { text-align: center; }
+
+.strip__frame {
+  border: var(--rule-weight) solid var(--rule);
+  background: var(--panel);
+  padding: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+.strip__frame img { max-width: 780px; margin: 0 auto; }
+
+.strip__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: var(--rule-weight) solid var(--rule);
+  background: var(--panel);
+  padding: 0.7rem 1rem;
+  margin-bottom: var(--gutter);
+}
+
+.strip__number {
+  font-family: var(--util);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.strip__nav { display: flex; gap: 1.1rem; }
+.strip__nav span { color: var(--muted); font-family: var(--util); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ---------- archive grid ---------- */
+
+.archive {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--gutter);
+}
+
+.archive__item {
+  display: block;
+  border: var(--rule-weight) solid var(--rule);
+  background: var(--panel);
+  text-decoration: none;
+  color: inherit;
+}
+
+.archive__item:hover { outline: var(--rule-weight) solid var(--accent); outline-offset: 2px; }
+
+.archive__item img { display: block; width: 100%; height: auto; }
+
+.archive__label {
+  font-family: var(--util);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.5rem;
+  border-top: var(--rule-weight) solid var(--rule);
+}
+
+/* ---------- section head ---------- */
+
+.head {
+  border: var(--rule-weight) solid var(--rule);
+  background: var(--panel);
+  padding: 1rem 1.1rem;
+  margin-bottom: var(--gutter);
+}
+
+.head h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0 0 0.3rem;
+}
+
+.head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- footer ---------- */
+
+.footer {
+  border: var(--rule-weight) solid var(--rule);
+  background: var(--panel);
+  padding: 0.9rem 1.1rem;
+  margin-top: var(--gutter);
+  font-family: var(--util);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 820px) {
+  .panels { grid-template-columns: repeat(2, 1fr); }
+  .panel--wide { grid-column: span 2; }
+}
+
+@media (max-width: 520px) {
+  .panels { grid-template-columns: 1fr; }
+  .panel--wide, .panel--tall { grid-column: auto; grid-row: auto; }
+}
+
+/* ---------- accessibility floor ---------- */
+
+a:focus-visible, .archive__item:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

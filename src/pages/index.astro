@@ -1,17 +1,121 @@
 ---
+import Base from '../layouts/Base.astro';
+import data from '../data/maurice.json';
+import { XMLParser } from 'fast-xml-parser';
 
+const featured = data.strips[Math.floor(Math.random() * data.strips.length)];
+
+let issue = null;
+try {
+  const res = await fetch('https://buttondown.com/gracelandwest/rss');
+  const xml = await res.text();
+  const feed = new XMLParser({ ignoreAttributes: false }).parse(xml);
+  const items = feed?.rss?.channel?.item;
+  const first = Array.isArray(items) ? items[0] : items;
+
+  if (first) {
+    const text = String(first.description ?? '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&[a-z#0-9]+;/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    issue = {
+      title: String(first.title ?? 'Latest issue'),
+      link: String(first.link ?? 'https://buttondown.com/gracelandwest'),
+      snippet: text.slice(0, 260).trim() + (text.length > 260 ? '…' : ''),
+    };
+  }
+} catch (err) {
+  issue = null;
+}
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title="Gracelandwest">
+  <div class="panels">
+    <a class="panel panel--fill panel--wide panel--tall" href={`/comics/maurice/${featured.number}`}>
+      <img
+        src={`/comics/maurice/strips/${featured.panels[0]}`}
+        alt={`Maurice the Beaver, strip ${featured.number}`}
+        width="1000"
+      />
+    </a>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Comics</p>
+      <h2 class="panel__title"><a href="/comics/maurice">Maurice the Beaver</a></h2>
+      <p class="panel__body">A beaver with opinions. {data.strips.length} strips deep and no sign of stopping.</p>
+      <p class="panel__foot"><a class="link" href="/comics/maurice">Read the archive</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Ridiculous Opinions</p>
+      {issue ? (
+        <>
+          <h2 class="panel__title"><a href={issue.link}>{issue.title}</a></h2>
+          <p class="panel__body">{issue.snippet}</p>
+          <p class="panel__foot"><a class="link" href={issue.link}>Read it</a></p>
+        </>
+      ) : (
+        <>
+          <h2 class="panel__title">Ridiculous Opinions</h2>
+          <p class="panel__body">Since 2014. Started as a way to keep talking to students who graduated and abandoned me.</p>
+          <p class="panel__foot"><a class="link" href="https://buttondown.com/gracelandwest">Subscribe</a></p>
+        </>
+      )}
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Comics</p>
+      <h2 class="panel__title">TJHS 1987</h2>
+      <p class="panel__body">Junior high, serialized. Longer and stranger than Maurice.</p>
+      <p class="panel__foot"><a class="link" href="/comics/tjhs">Read it</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Books</p>
+      <h2 class="panel__title">Novels and things</h2>
+      <p class="panel__body">For kids, for teens, and a few that got away from me.</p>
+      <p class="panel__foot"><a class="link" href="/writing">See the books</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Film</p>
+      <h2 class="panel__title">The Bean, and shorts</h2>
+      <p class="panel__body">What happens when a film teacher makes films instead of grading them.</p>
+      <p class="panel__foot"><a class="link" href="/films">Watch</a></p>
+    </div>
+
+    <p class="reroll-row">
+      <button class="link" id="reroll" type="button">Show me another</button>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .reroll-row {
+    grid-column: 1 / -1;
+    margin: 0;
+    text-align: center;
+  }
+  #reroll {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+  }
+</style>
+
+<script define:vars={{ strips: data.strips }}>
+  const btn = document.getElementById('reroll');
+  const link = document.querySelector('.panel--fill');
+  const img = link?.querySelector('img');
+
+  btn?.addEventListener('click', () => {
+    const s = strips[Math.floor(Math.random() * strips.length)];
+    img.src = `/comics/maurice/strips/${s.panels[0]}`;
+    img.alt = `Maurice the Beaver, strip ${s.number}`;
+    link.href = `/comics/maurice/${s.number}`;
+  });
+</script>
