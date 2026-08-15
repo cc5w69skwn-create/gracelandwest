@@ -1,0 +1,53 @@
+{
+  "note": "Specials sit outside the numbered run of 1-1000. Slugs match the filenames in maurice-web/specials/. Edit titles freely; the site reads this file.",
+  "sections": [
+    {
+      "id": "october-series",
+      "title": "The October Series",
+      "kind": "series",
+      "description": "",
+      "entries": [
+        { "slug": "maurice-october-1",  "title": "October 1",  "panels": ["maurice-october-1.jpg"] },
+        { "slug": "maurice-october-2",  "title": "October 2",  "panels": ["maurice-october-2.jpg"] },
+        { "slug": "maurice-october-3",  "title": "October 3",  "panels": ["maurice-october-3.jpg"] },
+        { "slug": "maurice-october-4",  "title": "October 4",  "panels": ["maurice-october-4.jpg"] },
+        { "slug": "maurice-october-5",  "title": "October 5",  "panels": ["maurice-october-5.jpg"] },
+        { "slug": "maurice-october-6",  "title": "October 6",  "panels": ["maurice-october-6.jpg"] },
+        { "slug": "maurice-october-7",  "title": "October 7",  "panels": ["maurice-october-7.jpg"] },
+        { "slug": "maurice-october-8",  "title": "October 8",  "panels": ["maurice-october-8.jpg"] },
+        { "slug": "maurice-october-9",  "title": "October 9",  "panels": ["maurice-october-9.jpg"] },
+        { "slug": "maurice-october-10", "title": "October 10", "panels": ["maurice-october-10.jpg"] }
+      ]
+    },
+    {
+      "id": "meta",
+      "title": "Meta Maurice",
+      "kind": "collection",
+      "description": "",
+      "entries": [
+        { "slug": "maurice-meta1",           "title": "Meta 1",          "panels": ["maurice-meta1.jpg"] },
+        { "slug": "maurice-meta2",           "title": "Meta 2",          "panels": ["maurice-meta2.jpg"] },
+        { "slug": "meta-maurice",            "title": "Meta Maurice",    "panels": ["meta-maurice.jpg"] },
+        { "slug": "maurice-reverse-caption", "title": "Reverse Caption", "panels": ["maurice-reverse-caption.jpg"] }
+      ]
+    },
+    {
+      "id": "one-offs",
+      "title": "One-offs",
+      "kind": "collection",
+      "description": "",
+      "entries": [
+        { "slug": "christmas-a",                          "title": "Christmas Special",   "panels": ["christmas-a.jpg", "chistmas-b.jpg"] },
+        { "slug": "maurice-special-2a",                   "title": "Special 2",           "panels": ["maurice-special-2a.jpg", "maurice-special-2b.jpg"] },
+        { "slug": "maurice-april-fool-s-day-special",     "title": "April Fool's Day",    "panels": ["maurice-april-fool-s-day-special.jpg"] },
+        { "slug": "maurice-berfday-edition",              "title": "Birthday Edition",    "panels": ["maurice-berfday-edition.jpg"] },
+        { "slug": "maurice-3-mil",                        "title": "Three Million",       "panels": ["maurice-3-mil.jpg"] },
+        { "slug": "maurice-crowdfunder",                  "title": "Crowdfunder",         "panels": ["maurice-crowdfunder.jpg"] },
+        { "slug": "maurice-tiff-eve-special",             "title": "Tiff & Eve",          "panels": ["maurice-tiff-eve-special.jpg"] },
+        { "slug": "maurice-ai",                           "title": "AI",                  "panels": ["maurice-ai.jpg"] },
+        { "slug": "maurice-se",                           "title": "SE",                  "panels": ["maurice-se.jpg"] },
+        { "slug": "maurice-b",                            "title": "B",                   "panels": ["maurice-b.jpg"] }
+      ]
+    }
+  ]
+}

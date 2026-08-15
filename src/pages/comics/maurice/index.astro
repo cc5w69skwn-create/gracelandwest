@@ -1,0 +1,47 @@
+---
+import data from '../../../data/maurice.json';
+const strips = [...data.strips].reverse();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Maurice the Beaver</title>
+  </head>
+  <body>
+    <h1>Maurice the Beaver</h1>
+    <p>{strips.length} strips.</p>
+
+    <div class="grid">
+      {strips.map((strip) => (
+        <a href={`/comics/maurice/${strip.number}`}>
+          <img
+            src={`/comics/maurice/thumbs/${strip.panels[0]}`}
+            alt={`Maurice ${strip.number}`}
+            width="200"
+            loading="lazy"
+          />
+          <span>#{strip.number}</span>
+        </a>
+      ))}
+    </div>
+
+    <style>
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1rem;
+      }
+      .grid a {
+        display: block;
+        text-decoration: none;
+      }
+      .grid img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+    </style>
+  </body>
+</html>
