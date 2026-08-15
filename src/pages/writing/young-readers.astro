@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookGrid from '../../components/BookGrid.astro';
+import data from '../../data/books.json';
+
+const middle = data.sections.find((s) => s.id === 'middle-grade');
+const ya = data.sections.find((s) => s.id === 'young-adult');
+---
+
+<Base title="Books for Young Readers" section="writing">
+  <div class="head">
+    <h1>For Young Readers</h1>
+    <p>Middle-grade and young adult. Listed in the order they were published.</p>
+  </div>
+
+  <div class="head">
+    <h2 style="font-family: var(--display); font-weight: 700; font-size: 1.4rem; margin: 0;">
+      {middle.title}
+    </h2>
+    <p>Roughly ages 8 to 12.</p>
+  </div>
+
+  <BookGrid books={middle.books} />
+
+  <div class="head" style="margin-top: var(--gutter);">
+    <h2 style="font-family: var(--display); font-weight: 700; font-size: 1.4rem; margin: 0;">
+      {ya.title}
+    </h2>
+    <p>Teenagers, and the trouble they get into.</p>
+  </div>
+
+  <BookGrid books={ya.books} />
+
+  <div class="footer" style="margin-top: var(--gutter);">
+    Looking for the grown-up books? <a class="link" href="/writing/adults">They are over here.</a>
+  </div>
+</Base>

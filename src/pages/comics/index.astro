@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import maurice from '../../data/maurice.json';
+import tjhs from '../../data/tjhs.json';
+
+const featured = maurice.strips[Math.floor(Math.random() * maurice.strips.length)];
+---
+
+<Base title="Comics" section="comics">
+  <div class="head">
+    <h1>Comics</h1>
+    <p>Two archives and a graphic novel. Around {maurice.strips.length + tjhs.strips.length} strips in total.</p>
+  </div>
+
+  <div class="panels">
+    <a class="panel panel--fill panel--wide panel--tall" href={`/comics/maurice/${featured.number}`}>
+      <img
+        src={`/comics/maurice/strips/${featured.panels[0]}`}
+        alt={`Maurice the Beaver, strip ${featured.number}`}
+        width="1000"
+      />
+    </a>
+
+    <div class="panel">
+      <p class="panel__eyebrow">{maurice.strips.length} strips</p>
+      <h2 class="panel__title"><a href="/comics/maurice">Maurice the Beaver</a></h2>
+      <p class="panel__body">
+        A beaver with opinions, running for office on a platform nobody asked for.
+        Still going.
+      </p>
+      <p class="panel__foot"><a class="link" href="/comics/maurice">Read the archive</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">{tjhs.strips.length} strips</p>
+      <h2 class="panel__title"><a href="/comics/tjhs">TJHS 1987</a></h2>
+      <p class="panel__body">
+        Junior high, serialized from start to finish. The earliest strips date to 2002
+        and look their age, which seemed more honest than pretending otherwise.
+      </p>
+      <p class="panel__foot"><a class="link" href="/comics/tjhs">Start reading</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Graphic novel</p>
+      <h2 class="panel__title">Four Frontiers</h2>
+      <p class="panel__body">
+        Published in print rather than serialized here.
+      </p>
+      <p class="panel__foot">
+        <a class="link" href="https://uae.kinokuniya.com/bw/9789948681694">Find a copy</a>
+      </p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,50 @@
+---
+import Base from '../../../layouts/Base.astro';
+import data from '../../../data/tjhs.json';
+
+const strips = data.strips;
+const first = strips[0];
+const last = strips[strips.length - 1];
+---
+
+<Base title="TJHS 1987" section="comics">
+  <div class="head">
+    <h1>TJHS 1987</h1>
+    <p>{strips.length} strips, in order, start to finish.</p>
+  </div>
+
+  <div class="panels" style="margin-bottom: var(--gutter);">
+    <a class="panel panel--fill panel--tall" href={`/comics/tjhs/${first.number}`}>
+      <img src="/comics/tjhs/cover.jpg" alt="TJHS 1987 cover" width="900" />
+    </a>
+
+    <div class="panel panel--wide">
+      <p class="panel__eyebrow">Serialized</p>
+      <h2 class="panel__title">Junior high, 1987</h2>
+      <p class="panel__body">
+        It runs from strip {first.number} to strip {last.number}. The earliest ones were
+        drawn around 2002 and scanned at the resolution the era allowed, so they
+        look their age. That seemed more honest than pretending otherwise.
+      </p>
+      <p class="panel__foot">
+        <a class="link" href={`/comics/tjhs/${first.number}`}>Start reading</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="archive">
+    {strips.map((strip) => (
+      <a class="archive__item" href={`/comics/tjhs/${strip.number}`}>
+        <img
+          src={`/comics/tjhs/thumbs/${strip.panels[0].replace('.png', '.jpg')}`}
+          alt={`TJHS 1987, strip ${strip.number}`}
+          loading="lazy"
+          width="400"
+        />
+        <div class="archive__label">
+          #{strip.number}{strip.panels.length > 1 ? ` · ${strip.panels.length} panels` : ''}
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/books.json';
+
+const all = data.sections.flatMap((s) => s.books);
+
+const fun = data.sections.find((s) => s.id === 'just-fun');
+const guide = fun.books[0];
+
+const youngCount =
+  data.sections.find((s) => s.id === 'middle-grade').books.length +
+  data.sections.find((s) => s.id === 'young-adult').books.length;
+const adultCount = data.sections.find((s) => s.id === 'adults').books.length;
+---
+
+<Base title="Writing" section="writing">
+  <div class="head">
+    <h1>Writing</h1>
+    <p>{all.length} books, plus a newsletter that has been going since 2014.</p>
+  </div>
+
+  <div class="shelf">
+    {all.map((book) => (
+      <a
+        class="shelf__item"
+        href={book.amazon ?? '/writing/young-readers'}
+        title={book.title}
+      >
+        <img
+          src={`/books/${book.slug}.jpg`}
+          alt={`Cover of ${book.title}`}
+          loading="lazy"
+          width="500"
+        />
+      </a>
+    ))}
+  </div>
+
+  <div class="panels">
+    <div class="panel">
+      <p class="panel__eyebrow">Books</p>
+      <h2 class="panel__title"><a href="/writing/young-readers">For Young Readers</a></h2>
+      <p class="panel__body">
+        {youngCount} books for middle-grade and young adult readers. Time machines, yetis,
+        a haunted Magic Kingdom, and a New York City overrun by trolls.
+      </p>
+      <p class="panel__foot"><a class="link" href="/writing/young-readers">See them</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Books</p>
+      <h2 class="panel__title"><a href="/writing/adults">For Adults</a></h2>
+      <p class="panel__body">
+        {adultCount} novels for grown-ups. Darker, stranger, and not for the same
+        reader as the ones above.
+      </p>
+      <p class="panel__foot"><a class="link" href="/writing/adults">See them</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Newsletter</p>
+      <h2 class="panel__title">Ridiculous Opinions</h2>
+      <p class="panel__body">
+        Since 2014. Stupid takes, annoying thoughts, and a whole lot of nonsense.
+      </p>
+      <p class="panel__foot">
+        <a class="link" href="https://buttondown.com/gracelandwest">Subscribe</a>
+      </p>
+    </div>
+
+    <div class="panel panel--wide">
+      <p class="panel__eyebrow">Its own thing entirely</p>
+      <h2 class="panel__title"><a href={guide.amazon}>{guide.title}</a></h2>
+      <p class="panel__body">{guide.blurb}</p>
+      <p class="panel__foot"><a class="link" href={guide.amazon}>Buy on Amazon</a></p>
+    </div>
+  </div>
+</Base>
+
+<<style>
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    border: var(--rule-weight) solid var(--rule);
+    background: var(--panel);
+    padding: 1.1rem;
+    margin-bottom: var(--gutter);
+  }
+
+ .shelf__item {
+    display: block;
+    line-height: 0;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+
+  .shelf__item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .shelf__item:hover img {
+    outline: var(--rule-weight) solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 520px) {
+    .shelf {
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 9px;
+      padding: 0.8rem;
+    }
+  }
+</style>

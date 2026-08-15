@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import BookGrid from '../../components/BookGrid.astro';
+import data from '../../data/books.json';
+
+const adults = data.sections.find((s) => s.id === 'adults');
+---
+
+<Base title="Books for Adults" section="writing">
+  <div class="head">
+    <h1>For Adults</h1>
+    <p>
+      These are not the kids' books. Different readers, different territory, and in at
+      least one case a good deal darker.
+    </p>
+  </div>
+
+  <BookGrid books={adults.books} />
+
+  <div class="footer" style="margin-top: var(--gutter);">
+    Looking for the books for younger readers? <a class="link" href="/writing/young-readers">They are over here.</a>
+  </div>
+</Base>

@@ -1,0 +1,135 @@
+{
+  "note": "Amazon URLs cleaned to bare /dp/ASIN form. To use affiliate links, append ?tag=YOURTAG to each. Cover images go in public/books/ as <slug>.jpg.",
+  "sections": [
+    {
+      "id": "middle-grade",
+      "title": "For Middle-Grade Readers",
+      "books": [
+        {
+          "slug": "boyd-time-travelling-king",
+          "title": "Boyd McCloyd & the Time Travelling King",
+          "series": "Boyd McCloyd",
+          "blurb": "How can two Boyd McCloyds exist in the exact same place at the exact same time? The answer: A TIME MACHINE. A thirteen-year-old, the world's smartest fifth grader, a yeti, a crocodile, and an Amazon are about to find out.",
+          "amazon": "https://www.amazon.com/dp/1721263594"
+        },
+        {
+          "slug": "boyd-perpetual-motion-machine",
+          "title": "Boyd McCloyd & the Perpetual Motion Machine",
+          "series": "Boyd McCloyd",
+          "blurb": "The book that started it all. On the day the meanest man in Hong Kong kidnapped his parents, thirteen-year-old Boyd McCloyd found out he had a new job from an eight-foot-tall yeti in a pinstripe suit.",
+          "amazon": "https://www.amazon.com/dp/1492242187"
+        },
+        {
+          "slug": "boyd-atomic-baby-from-mars",
+          "title": "Boyd McCloyd & the Atomic Baby from Mars",
+          "series": "Boyd McCloyd",
+          "blurb": "Ever babysit a kid from Mars? When a rocket containing a baby lands in a field in Kansas, the gang from Acclimated Spooks find out it is not as easy as one might think.",
+          "amazon": "https://www.amazon.com/dp/B00FOGJB7S"
+        },
+        {
+          "slug": "boyd-black-ooze-1",
+          "title": "Boyd McCloyd & the Black Ooze, Part 1",
+          "series": "Boyd McCloyd",
+          "blurb": "A thirteen-year-old kid. A yeti. A crocodile named Smelts. Three reluctant heroes are all that stands in the way of a plan to rob a museum, cure an illness, and perhaps enslave the human race.",
+          "amazon": "https://www.amazon.com/dp/B00GQOINT4"
+        },
+        {
+          "slug": "boyd-black-ooze-2",
+          "title": "Boyd McCloyd & the Black Ooze, Part 2",
+          "series": "Boyd McCloyd",
+          "blurb": "Saving the world is a real hassle when confronted by rabid vampires, flying monkey-wolves, and zombies with a vendetta. Boyd just wants to go home.",
+          "amazon": "https://www.amazon.com/dp/B00GQOJAK0"
+        },
+        {
+          "slug": "boyd-black-ooze-3",
+          "title": "Boyd McCloyd & the Black Ooze, Part 3",
+          "series": "Boyd McCloyd",
+          "blurb": "Reluctant allies, a dream demon, zombie Nazis, and a whole lot of evil. Who will betray who? And how does Dracula fit into all of this?",
+          "amazon": "https://www.amazon.com/dp/B00GQOJZD2"
+        },
+        {
+          "slug": "boyd-black-ooze-4",
+          "title": "Boyd McCloyd & the Black Ooze, Part 4",
+          "series": "Boyd McCloyd",
+          "blurb": "Everyone converges on the Institute with different agendas, and something has got to give. In the end it is Good versus Evil, and Evil seems to have the advantage.",
+          "amazon": "https://www.amazon.com/dp/B00GQOK8SI"
+        },
+        {
+          "slug": "ghosts-in-the-magic-kingdom",
+          "title": "Ghosts in the Magic Kingdom",
+          "blurb": "Claire wishes her parents would disappear, and that is exactly what happens. Now she is trapped in a bizarre version of Walt Disney World where the cast members are deadly and the goal is staying alive.",
+          "amazon": "https://www.amazon.com/dp/B01KGZS8O8"
+        }
+      ]
+    },
+    {
+      "id": "young-adult",
+      "title": "For Young Adults",
+      "books": [
+        {
+          "slug": "wizard-of-nyc-1",
+          "title": "The Wizard of New York City, Book One",
+          "series": "The Wizard of New York City",
+          "blurb": "On the school trip to New York City, the wolves rounded up the people. Then the trolls sealed off the island, and the goblins set about constructing a portal. Seven students find themselves on the run.",
+          "amazon": "https://www.amazon.com/dp/1515245160"
+        },
+        {
+          "slug": "wizard-of-nyc-2",
+          "title": "The Wizard of New York City, Book Two",
+          "series": "The Wizard of New York City",
+          "blurb": "New York City has forever been changed by the arrival of the Wizard. There is a price on the kids' heads that any of the Old Worlders would love to take. Then the Gilding arrive.",
+          "amazon": "https://www.amazon.com/dp/B01CBTFWBO"
+        },
+        {
+          "slug": "wizard-of-nyc-3",
+          "title": "The Wizard of New York City, Book Three",
+          "series": "The Wizard of New York City",
+          "blurb": "Their arrival is imminent. The battle for New York City has begun, and not everyone will survive.",
+          "amazon": "https://www.amazon.com/dp/B01CBTG36W"
+        },
+        {
+          "slug": "my-dad-the-superhero",
+          "title": "My Dad, the Superhero",
+          "blurb": "Kimmy's father has died, and the grieving is made worse by what she is learning about him. He led two lives, and one of his secrets was that he had super powers.",
+          "status": "coming-soon"
+        }
+      ]
+    },
+    {
+      "id": "adults",
+      "title": "For Adults",
+      "books": [
+        {
+          "slug": "samantha-and-george",
+          "title": "Samantha & George (and Zooey)",
+          "blurb": "George had always been in love with Samantha. Samantha had always been in love with George. But sometimes life gets in the way. Ten years later he meets her by chance at a grocery store, and she has a secret.",
+          "amazon": "https://www.amazon.com/dp/B09MG1SFSZ"
+        },
+        {
+          "slug": "oklahoma-1981-1991",
+          "title": "Oklahoma, 1981-1991",
+          "blurb": "Dark and disturbing events in Stillriver, Oklahoma are nothing new. Jon's story spans ten years, from elementary school through the aftermath of a crime that shook him to his core.",
+          "amazon": "https://www.amazon.com/dp/154830395X"
+        },
+        {
+          "slug": "bonogodsatan",
+          "title": "BonoGodSatan",
+          "blurb": "It is 1992 and Bono has just arrived in your kitchen. Yes, Bono. But this one claims to be an angel, and he wants to do you a favor.",
+          "amazon": "https://www.amazon.com/dp/B077RDVBBQ"
+        }
+      ]
+    },
+    {
+      "id": "just-fun",
+      "title": "Books That Are Just Fun",
+      "books": [
+        {
+          "slug": "unreliable-travel-guide",
+          "title": "The Completely Unreliable Travel Guide to Walt Disney World's Magic Kingdom",
+          "blurb": "How many dwarfs can fit in your hotel room? What parts of the animal does a churro come from? When is the real 3 o'clock parade? Most travel guides are afraid to offend. This one is not.",
+          "amazon": "https://www.amazon.com/dp/B09GJKXYL5"
+        }
+      ]
+    }
+  ]
+}

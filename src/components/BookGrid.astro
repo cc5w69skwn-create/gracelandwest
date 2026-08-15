@@ -1,0 +1,93 @@
+---
+const { books } = Astro.props;
+---
+
+<div class="books">
+  {books.map((book) => (
+    <article class="book">
+      <div class="book__cover">
+        <img
+          src={`/books/${book.slug}.jpg`}
+          alt={`Cover of ${book.title}`}
+          loading="lazy"
+          width="500"
+        />
+      </div>
+      <div class="book__text">
+        {book.series && <p class="panel__eyebrow">{book.series}</p>}
+        <h3 class="book__title">{book.title}</h3>
+        <p class="book__blurb">{book.blurb}</p>
+        <p class="book__buy">
+          {book.amazon
+            ? <a class="link" href={book.amazon}>Buy on Amazon</a>
+            : <span class="book__soon">Coming soon</span>}
+        </p>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .books {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  .book {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1.1rem;
+    border: var(--rule-weight) solid var(--rule);
+    background: var(--panel);
+    padding: 1.1rem;
+  }
+
+  .book__cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+
+  .book__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .book__title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+
+  .book__blurb {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .book__buy {
+    margin-top: auto;
+    padding-top: 0.4rem;
+  }
+
+  .book__soon {
+    font-family: var(--util);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (max-width: 620px) {
+    .book {
+      grid-template-columns: 80px 1fr;
+      gap: 0.9rem;
+      padding: 0.9rem;
+    }
+  }
+</style>
