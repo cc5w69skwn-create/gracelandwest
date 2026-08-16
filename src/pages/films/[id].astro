@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const { films } = await import('../../data/films.json');
+  return films.map((film, i) => ({
+    params: { id: film.id },
+    props: {
+      film,
+      index: i + 1,
+      total: films.length,
+      prev: films[i - 1] || null,
+      next: films[i + 1] || null,
+    },
+  }));
+}
+
+const { film, index, total, prev, next } = Astro.props;
+const label = film.title || `Film ${index}`;
+---
+
+<Base title={label} section="films">
+  <div class="strip__bar">
+    <span class="strip__number">{label} · {index} of {total}</span>
+    <nav class="strip__nav">
+      {prev ? <a class="link" href={`/films/${prev.id}`}>Previous</a> : <span>Previous</span>}
+      <a class="link" href="/films">All films</a>
+      {next ? <a class="link" href={`/films/${next.id}`}>Next</a> : <span>Next</span>}
+    </nav>
+  </div>
+
+  <div class="player">
+    <iframe
+      src={`https://www.youtube-nocookie.com/embed/${film.id}`}
+      title={label}
+      allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+  {film.blurb && (
+    <div class="head" style="margin-top: var(--gutter);">
+      <p>{film.blurb}</p>
+    </div>
+  )}
+
+  <div class="strip__bar" style="margin-top: var(--gutter); margin-bottom: 0;">
+    <span class="strip__number">Films</span>
+    <nav class="strip__nav">
+      <a class="link" href="/films">Back to all films</a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .player {
+    border: var(--rule-weight) solid var(--rule);
+    background: var(--ink);
+    line-height: 0;
+  }
+
+  .player iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+</style>

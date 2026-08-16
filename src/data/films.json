@@ -1,0 +1,24 @@
+{
+  "note": "YouTube IDs scraped from the old Google Sites films page, in the order they appeared. Titles and blurbs need filling in. Delete any entry you don't want on the site. Thumbnails come from YouTube automatically, no local images needed.",
+  "feature": {
+    "title": "The Bean",
+    "year": "2024",
+    "blurb": "A feature film, written and directed. There is a whole separate site for it.",
+    "site": "http://www.thebeanfilm.com",
+    "imdb": "https://www.imdb.com/name/nm16490189/",
+    "youtube": ""
+  },
+  "films": [
+    { "id": "h7mmKu-jigY", "title": "", "blurb": "" },
+    { "id": "Jj0okWoko0w", "title": "", "blurb": "" },
+    { "id": "Ou-hbNNYkD4", "title": "", "blurb": "" },
+    { "id": "YXLxm26sTPg", "title": "", "blurb": "" },
+    { "id": "vouqFrjzGY4", "title": "", "blurb": "" },
+    { "id": "R4rzxu8iaR0", "title": "", "blurb": "" },
+    { "id": "N2U1NpBgGHk", "title": "", "blurb": "" },
+    { "id": "vBp8QObxNH0", "title": "", "blurb": "" },
+    { "id": "U4EhWIFgkWE", "title": "", "blurb": "" },
+    { "id": "p1eEHblBvsg", "title": "", "blurb": "" },
+    { "id": "VBrGyGUf9Gg", "title": "", "blurb": "" }
+  ]
+}

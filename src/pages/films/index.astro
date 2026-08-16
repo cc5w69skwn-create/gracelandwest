@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import data from '../../data/films.json';
+
+const { feature, films } = data;
+---
+
+<Base title="Films" section="films">
+  <div class="head">
+    <h1>Films</h1>
+    <p>One feature, and a pile of shorter things made over the years.</p>
+  </div>
+
+  <div class="panels" style="margin-bottom: var(--gutter);">
+    <div class="panel panel--wide">
+      <p class="panel__eyebrow">Feature · {feature.year}</p>
+      <h2 class="panel__title">{feature.title}</h2>
+      <p class="panel__body">{feature.blurb}</p>
+      <p class="panel__foot">
+        <a class="link" href={feature.site}>thebeanfilm.com</a>
+        <a class="link" href={feature.imdb} style="margin-left: 1.1rem;">IMDb</a>
+      </p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Everything else</p>
+      <h2 class="panel__title">Shorts and oddities</h2>
+      <p class="panel__body">
+        {films.length} of them. Some are films, some are experiments, some are
+        neither. Click one and find out.
+      </p>
+    </div>
+  </div>
+
+  <div class="reel">
+    {films.map((film, i) => (
+      <a class="reel__item" href={`/films/${film.id}`}>
+        <span class="reel__frame">
+          <img
+            src={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`}
+            alt={film.title || `Film ${i + 1}`}
+            loading="lazy"
+            width="480"
+            height="360"
+          />
+          <span class="reel__badge">Play</span>
+        </span>
+        <span class="reel__title">{film.title || `Film ${i + 1}`}</span>
+      </a>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .reel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--gutter);
+  }
+
+  .reel__item {
+    display: block;
+    border: var(--rule-weight) solid var(--rule);
+    background: var(--panel);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .reel__item:hover {
+    outline: var(--rule-weight) solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .reel__frame {
+    display: block;
+    position: relative;
+    line-height: 0;
+  }
+
+  .reel__frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .reel__badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--util);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: var(--ink);
+    border: 1px solid var(--paper);
+    padding: 0.4rem 0.9rem;
+    line-height: 1;
+  }
+
+  .reel__item:hover .reel__badge {
+    background: var(--accent);
+  }
+
+  .reel__title {
+    display: block;
+    font-family: var(--util);
+    font-size: 0.8rem;
+    padding: 0.5rem 0.6rem;
+    border-top: var(--rule-weight) solid var(--rule);
+  }
+</style>
