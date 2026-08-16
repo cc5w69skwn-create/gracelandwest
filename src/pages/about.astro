@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import maurice from '../data/maurice.json';
+import tjhs from '../data/tjhs.json';
+import books from '../data/books.json';
+
+const stripCount = maurice.strips.length + tjhs.strips.length;
+const bookCount = books.sections.flatMap((s) => s.books).length;
+---
+
+<Base title="About" section="about">
+  <div class="head">
+    <h1>Randall P. Girdner</h1>
+    <p>Teacher, writer, cartoonist, filmmaker, in roughly that order of hours spent.</p>
+  </div>
+
+  <div class="panels">
+    <div class="panel panel--fill">
+      <img src="/randall.jpg" alt="Randall P. Girdner" width="700" />
+    </div>
+
+    <div class="panel panel--wide panel--tall">
+      <p class="panel__eyebrow">The short version</p>
+      <h2 class="panel__title">Who is this</h2>
+      <p class="panel__body">
+        Transported to this universe from another dimension, Randall P. Girdner survived
+        his youth in rural Oklahoma with the help of comics, movies, books, and
+        television. He has been a teacher since 1995, which means he has now spent
+        multiple decades in a room with teenagers, most of whom were lovely and some of
+        whom were plotting.
+      </p>
+      <p class="panel__body">
+        In the hours around that job he has written {bookCount} books, drawn {stripCount} comic
+        strips, published a graphic novel, and made a feature film. Despite all of it he
+        makes approximately zero money from any of these endeavors, which he mentions not
+        for sympathy but because it is genuinely funny.
+      </p>
+      <p class="panel__body">
+        Everything here is free to read. The books cost money because Amazon insists.
+      </p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Comics</p>
+      <h2 class="panel__title">{stripCount} strips</h2>
+      <p class="panel__body">
+        Maurice the Beaver ran for six years and over a thousand strips. TJHS 1987 is
+        seventh grade, serialized, beginning around the year 2000 and looking every bit
+        of it.
+      </p>
+      <p class="panel__foot"><a class="link" href="/comics">Read them</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Books</p>
+      <h2 class="panel__title">{bookCount} of them</h2>
+      <p class="panel__body">
+        Middle grade, young adult, and a few for grown-ups that are considerably darker
+        than anything a twelve-year-old should be handed.
+      </p>
+      <p class="panel__foot"><a class="link" href="/writing">See them</a></p>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Film</p>
+      <h2 class="panel__title">The Bean</h2>
+      <p class="panel__body">
+        A feature, written and directed, plus a short called Teacher and an assortment of
+        things that resist categorisation.
+      </p>
+      <p class="panel__foot"><a class="link" href="/films">Watch them</a></p>
+    </div>
+
+    <div class="panel panel--wide">
+      <p class="panel__eyebrow">Elsewhere</p>
+      <h2 class="panel__title">Find him</h2>
+      <ul class="links">
+        <li><a class="link" href="https://bsky.app/profile/gracelandwest.com">Bluesky</a></li>
+        <li><a class="link" href="https://www.instagram.com/gracelandwest/">Instagram</a></li>
+        <li><a class="link" href="https://buttondown.com/gracelandwest">Ridiculous Opinions</a></li>
+        <li><a class="link" href="https://www.imdb.com/name/nm16490189/">IMDb</a></li>
+        <li><a class="link" href="https://www.teepublic.com/user/gracelandwest">Merch</a></li>
+        <li><a class="link" href="http://www.thebeanfilm.com">The Bean</a></li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <p class="panel__eyebrow">Awards</p>
+      <h2 class="panel__title">Most Creative Human Being on the Planet, 2025</h2>
+      <p class="panel__body">
+        This award was invented by the recipient and has never been conferred on anyone
+        else, which technically makes it uncontested.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.4rem;
+  }
+</style>
