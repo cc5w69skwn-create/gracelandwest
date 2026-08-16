@@ -1,0 +1,62 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import data from '../../../../data/maurice-specials.json';
+
+const total = data.sections.reduce((n, s) => n + s.entries.length, 0);
+---
+
+<Base title="Maurice Specials" section="comics">
+  <div class="head">
+    <h1>Specials</h1>
+    <p>
+      {total} strips that sit outside the numbered run. Holidays, milestones, and a few
+      that defy explanation.
+    </p>
+  </div>
+
+  {data.sections.map((section) => (
+    <section class="spec">
+      <div class="head">
+        <h2 class="spec__head">{section.title}</h2>
+        {section.description && <p>{section.description}</p>}
+      </div>
+
+      <div class="archive">
+        {section.entries.map((entry) => (
+          <a class="archive__item" href={`/comics/maurice/specials/${entry.slug}`}>
+            <img
+              src={`/comics/maurice/specials/${entry.panels[0]}`}
+              alt={entry.title}
+              loading="lazy"
+              width="400"
+            />
+            <div class="archive__label">
+              {entry.title}{entry.panels.length > 1 ? ` · ${entry.panels.length} panels` : ''}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <div class="strip__bar" style="margin-top: var(--gutter); margin-bottom: 0;">
+    <span class="strip__number">Maurice the Beaver</span>
+    <nav class="strip__nav">
+      <a class="link" href="/comics/maurice">Back to the archive</a>
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .spec {
+    margin-bottom: var(--gutter);
+  }
+
+  .spec__head {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.3rem;
+  }
+</style>
