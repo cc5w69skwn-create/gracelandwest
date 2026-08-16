@@ -1,0 +1,29 @@
+name: Daily Maurice
+
+# Posts one random Maurice strip to Bluesky each day.
+#
+# 06:00 UTC is 10:00 in Abu Dhabi. GitHub schedules are best-effort and
+# can run late, which does not matter here.
+#
+# Run it by hand from the Actions tab any time using "Run workflow".
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Post a strip
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_PASSWORD: ${{ secrets.BSKY_PASSWORD }}
+        run: node scripts/post-to-bluesky.mjs
