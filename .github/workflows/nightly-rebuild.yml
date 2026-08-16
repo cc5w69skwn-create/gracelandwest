@@ -1,0 +1,20 @@
+name: Nightly rebuild
+
+# Rebuilds the site once a day so the home page and RSS feed pick up
+# new Ridiculous Opinions issues from Buttondown without a manual push.
+#
+# 02:00 UTC is 06:00 in Abu Dhabi. GitHub runs scheduled jobs on a
+# best-effort basis, so it may fire an hour or two late. That is fine
+# for this purpose.
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare build
+        run: curl -fsS -X POST "${{ secrets.CF_DEPLOY_HOOK }}"
