@@ -10,7 +10,10 @@ const latest = strips[0];
 <Base title="Maurice the Beaver" section="comics">
   <div class="head">
     <h1>Maurice the Beaver</h1>
-    <p>{strips.length} strips, and counting. Most recent is #{latest.number}. Start anywhere.</p>
+    <p>
+      {strips.length} strips, and counting. Most recent is #{latest.number}. Start anywhere, or
+      <a class="link" href={`/comics/maurice/${data.strips[0].number}`}>start at #{data.strips[0].number}</a>.
+    </p>
   </div>
 
   <Collections series="maurice" />
