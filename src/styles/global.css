@@ -165,7 +165,7 @@ body {
   gap: var(--gutter);
 }
 
-.strip__frame img { max-width: 780px; margin: 0 auto; }
+.strip__frame img { width: 100%; max-width: 780px; height: auto; margin: 0 auto; }
 
 .strip__bar {
   display: flex;
