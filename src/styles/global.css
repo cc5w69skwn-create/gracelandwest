@@ -171,7 +171,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
   border: var(--rule-weight) solid var(--rule);
   background: var(--panel);
   padding: 0.7rem 1rem;
@@ -186,7 +187,7 @@ body {
   letter-spacing: 0.04em;
 }
 
-.strip__nav { display: flex; gap: 1.1rem; }
+.strip__nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; }
 .strip__nav span { color: var(--muted); font-family: var(--util); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* ---------- archive grid ---------- */
